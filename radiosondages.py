@@ -150,6 +150,8 @@ def meteofrance(D):
                 continue
             if m:
                 connus[s, k] = m
+            elif r:
+                print(f"{s}, {d} {k % 24} h : pas de montée exploitable dans le fichier Météo-France")
     utiles = {}
     for (s, k), m in connus.items():
         if k not in D[s] or remplis(D[s][k]) < remplis(m) - 3:

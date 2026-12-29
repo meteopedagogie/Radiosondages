@@ -143,7 +143,10 @@ def remplis(m):
 
 def lire_meteofrance(json, altitude):
     """Fichier Météo-France. La montée est repérée par le niveau du sol : son étiquette « direction » est inversée."""
-    montee = max(json, key=lambda s: max((o[0] or 0) for o in s["levels"]["observations"]))
+    profils = [p for p in json if (p.get("levels") or {}).get("observations")]   # la descente manque souvent
+    if not profils:
+        return None
+    montee = max(profils, key=lambda s: max((o[0] or 0) for o in s["levels"]["observations"]))
     rang = {p["name"]: p["index"] for p in montee["levels"]["properties"]}
     kelvin = lambda v: None if v is None else v - 273.15
     obs = sorted((o for o in montee["levels"]["observations"] if o[rang["p_niv"]]), key=lambda o: -o[rang["p_niv"]])
