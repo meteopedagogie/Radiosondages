@@ -2,6 +2,10 @@
 
 Dernier sondage commun : **27 décembre 2026 à 12 h UTC**.
 
+## Records et presque records des derniers jours
+
+![Records et presque records des derniers jours](images/carte_records_recents.png)
+
 ## Records des 30 derniers jours
 
 - 27 décembre 2026 : **Santander** – Température à 500 hPa : **−10,8 °C**, record de décembre battu (ancien : −11,1 °C, 7 décembre 2018)
