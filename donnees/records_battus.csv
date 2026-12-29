@@ -1,0 +1,300 @@
+date,heure,station,mesure,sens,statut,portee,valeur,reference,date_reference
+2026-01-23,12,Brest,z500,bas,égalé,mensuel,5120,5120,1987-01-13
+2026-01-27,12,Nîmes,eau,haut,presque,mensuel,26.5,28.4,1974-01-15
+2026-01-29,12,Murcie,eau,haut,presque,mensuel,28,29.5,2002-01-01
+2026-02-05,0,Murcie,eau,haut,battu,mensuel,28.2,26.6,2016-02-13
+2026-02-10,12,Bordeaux,eau,haut,presque,mensuel,30.4,31.9,2020-02-02
+2026-02-10,0,La Corogne,eau,haut,presque,mensuel,28.3,30.3,2016-02-13
+2026-02-10,12,Madrid,eau,haut,presque,mensuel,24.7,25.5,1977-02-20
+2026-02-10,12,Murcie,eau,haut,presque,mensuel,26.6,28.2,2026-02-05
+2026-02-10,12,Santander,eau,haut,presque,mensuel,28.2,28.4,2024-02-19
+2026-02-11,12,La Corogne,eau,haut,presque,mensuel,30.1,30.3,2016-02-13
+2026-02-11,12,Madrid,eau,haut,presque,mensuel,24.5,25.5,1977-02-20
+2026-02-11,12,Murcie,eau,haut,battu,mensuel,30.7,28.2,2026-02-05
+2026-02-12,0,La Corogne,v300,haut,battu,mensuel,84,81.4,1989-02-24
+2026-02-16,0,Brest,v300,haut,battu,mensuel,86,85.9,2014-02-15
+2026-02-16,0,La Corogne,eau,haut,presque,mensuel,29,30.3,2016-02-13
+2026-02-16,12,Santander,eau,haut,presque,mensuel,27.9,28.4,2024-02-19
+2026-02-22,12,Essen,eau,haut,presque,mensuel,23.7,24.9,2024-02-16
+2026-02-25,0,Santander,t850,haut,presque,mensuel,15.2,15.6,2022-02-03
+2026-02-26,0,De Bilt,t850,haut,presque,mensuel,11.2,11.8,2007-02-17
+2026-03-18,12,Brest,t850,haut,presque,mensuel,11.4,12.2,1996-03-24
+2026-03-19,12,Lerwick,t500,haut,presque,mensuel,-16.5,-15.7,2024-03-21
+2026-03-20,0,Lerwick,t500,haut,battu,mensuel,-15.1,-15.7,2024-03-21
+2026-04-07,12,Camborne,t850,haut,presque,mensuel,13.2,13.6,2011-04-07
+2026-04-10,0,Essen,eau,haut,presque,mensuel,26.3,28.2,1969-04-26
+2026-04-11,12,Nîmes,t850,haut,presque,mensuel,16.1,16.6,2011-04-09
+2026-04-24,0,Madrid,eau,haut,presque,mensuel,24.1,25.7,1968-04-27
+2026-04-24,12,Murcie,eau,haut,presque,mensuel,30,30.6,2020-04-18
+2026-04-24,0,Schleswig,t500,haut,presque,mensuel,-14.9,-14.7,2007-04-26
+2026-04-28,12,Murcie,eau,haut,presque,mensuel,28.7,30.6,2020-04-18
+2026-04-30,0,Brest,eau,haut,presque,mensuel,29.3,29.5,2005-04-28
+2026-04-30,0,Lerwick,iso,haut,presque,mensuel,3444,3450,2003-04-17
+2026-04-30,0,Murcie,eau,haut,presque,mensuel,29.4,30.6,2020-04-18
+2026-05-22,12,Essen,z500,haut,presque,mensuel,5850,5870,1992-05-15
+2026-05-22,12,Munich,z500,haut,presque,mensuel,5850,5870,2012-05-11
+2026-05-22,12,Payerne,z500,haut,presque,mensuel,5874,5890,2012-05-11
+2026-05-22,12,Stuttgart,z500,haut,presque,mensuel,5840,5860,2012-05-11
+2026-05-23,0,De Bilt,z500,haut,presque,mensuel,5858,5870,1979-05-14
+2026-05-23,12,Essen,z500,haut,égalé,mensuel,5870,5870,1992-05-15
+2026-05-23,12,Munich,z500,haut,égalé,mensuel,5870,5870,2012-05-11
+2026-05-23,12,Payerne,z500,haut,battu,mensuel,5891,5890,2012-05-11
+2026-05-23,12,Stuttgart,z500,haut,battu,mensuel,5870,5860,2012-05-11
+2026-05-23,12,Trappes,z500,haut,battu,mensuel,5902,5900,1992-05-16
+2026-05-24,12,Brest,ep,haut,battu,mensuel,5684,5677,2017-05-25
+2026-05-24,12,Brest,t850,haut,battu,mensuel,16.6,16.5,1965-05-14
+2026-05-24,12,Brest,z500,haut,battu,mensuel,5924,5920,1991-05-22
+2026-05-24,12,Camborne,ep,haut,presque,mensuel,5651,5655,2017-05-25
+2026-05-24,12,Camborne,t850,haut,presque,mensuel,15.2,16.2,1992-05-14
+2026-05-24,12,Camborne,z500,haut,égalé,mensuel,5910,5910,1991-05-22
+2026-05-24,0,De Bilt,z500,haut,battu,mensuel,5880,5870,1979-05-14
+2026-05-24,12,Essen,t500,haut,presque,mensuel,-12.1,-11.1,2017-05-29
+2026-05-24,12,Essen,z500,haut,battu,mensuel,5910,5870,2026-05-23
+2026-05-24,12,Munich,z500,haut,battu,mensuel,5890,5870,2026-05-23
+2026-05-24,12,Payerne,z500,haut,battu,mensuel,5905,5891,2026-05-23
+2026-05-24,12,Schleswig,t500,haut,presque,mensuel,-12.9,-11.9,1979-05-31
+2026-05-24,12,Schleswig,z500,haut,presque,mensuel,5870,5880,1990-05-02
+2026-05-24,12,Stuttgart,z500,haut,battu,mensuel,5890,5870,2026-05-23
+2026-05-24,12,Trappes,z500,haut,battu,mensuel,5936,5902,2026-05-23
+2026-05-24,12,Valentia,t500,haut,presque,mensuel,-11.5,-11,1966-05-25
+2026-05-24,12,Vienne,z500,haut,presque,mensuel,5868,5870,2012-05-11
+2026-05-25,0,Brest,ep,haut,battu,mensuel,5698,5684,2026-05-24
+2026-05-25,0,Brest,iso,haut,battu,mensuel,4337,4226,2001-05-28
+2026-05-25,0,Brest,z500,haut,battu,mensuel,5927,5924,2026-05-24
+2026-05-25,12,Camborne,ep,haut,battu,mensuel,5688,5655,2017-05-25
+2026-05-25,12,Camborne,iso,haut,battu,mensuel,4112,4035,1974-05-20
+2026-05-25,0,Camborne,t850,haut,battu,mensuel,16.4,16.2,1992-05-14
+2026-05-25,0,Camborne,z500,haut,battu,mensuel,5930,5910,2026-05-24
+2026-05-25,0,De Bilt,t500,haut,battu,mensuel,-11.1,-11.3,1996-05-31
+2026-05-25,0,De Bilt,z500,haut,battu,mensuel,5930,5880,2026-05-24
+2026-05-25,0,Essen,iso,haut,battu,mensuel,4183,4066,2005-05-28
+2026-05-25,12,Essen,t500,haut,battu,mensuel,-10.5,-11.1,2017-05-29
+2026-05-25,12,Essen,z500,haut,battu,mensuel,5940,5910,2026-05-24
+2026-05-25,0,Lerwick,t500,haut,presque,mensuel,-14.1,-13.5,2018-05-24
+2026-05-25,12,Lindenberg,z500,haut,battu,mensuel,5910,5890,1975-05-17
+2026-05-25,0,Munich,z500,haut,battu,mensuel,5910,5890,2026-05-24
+2026-05-25,12,Nîmes,z500,haut,presque,mensuel,5913,5920,2001-05-29
+2026-05-25,12,Payerne,ep,haut,presque,mensuel,5689,5701,2001-05-29
+2026-05-25,12,Payerne,iso,haut,presque,mensuel,4317,4324,1996-05-30
+2026-05-25,12,Payerne,z500,haut,battu,mensuel,5936,5905,2026-05-24
+2026-05-25,0,Schleswig,t500,haut,presque,mensuel,-12.1,-11.9,1979-05-31
+2026-05-25,12,Schleswig,z500,haut,battu,mensuel,5900,5880,1990-05-02
+2026-05-25,12,Stuttgart,iso,haut,presque,mensuel,4197,4243,1969-05-14
+2026-05-25,12,Stuttgart,t500,haut,presque,mensuel,-11.3,-10.9,2005-05-28
+2026-05-25,12,Stuttgart,z500,haut,battu,mensuel,5920,5890,2026-05-24
+2026-05-25,0,Trappes,t500,haut,presque,mensuel,-11.3,-10.7,2020-05-26
+2026-05-25,0,Trappes,t850,haut,presque,mensuel,18,18.4,2017-05-29
+2026-05-25,12,Trappes,z500,haut,battu,mensuel,5946,5936,2026-05-24
+2026-05-25,12,Valentia,ep,haut,presque,mensuel,5638,5650,2007-05-17
+2026-05-25,12,Valentia,iso,haut,presque,mensuel,3938,4021,1979-05-13
+2026-05-25,0,Valentia,t500,haut,presque,mensuel,-11.9,-11,1966-05-25
+2026-05-25,12,Valentia,z500,haut,presque,mensuel,5880,5890,1991-05-22
+2026-05-25,12,Vienne,t500,haut,presque,mensuel,-11.5,-10.5,1996-05-31
+2026-05-25,12,Vienne,z500,haut,battu,mensuel,5912,5870,2012-05-11
+2026-05-26,12,Brest,t850,haut,battu,mensuel,17.7,16.6,2026-05-24
+2026-05-26,0,Camborne,iso,haut,battu,mensuel,4151,4112,2026-05-25
+2026-05-26,0,De Bilt,ep,haut,presque,mensuel,5682,5693,2005-05-28
+2026-05-26,0,De Bilt,iso,haut,battu,mensuel,4365,4219,1982-05-31
+2026-05-26,0,De Bilt,z500,haut,battu,mensuel,5940,5930,2026-05-25
+2026-05-26,0,Essen,iso,haut,battu,mensuel,4481,4183,2026-05-25
+2026-05-26,0,Lindenberg,iso,haut,presque,mensuel,4094,4159,1979-05-30
+2026-05-26,0,Munich,iso,haut,presque,mensuel,4169,4234,2008-05-28
+2026-05-26,0,Munich,t500,haut,presque,mensuel,-11.1,-10.3,1996-05-31
+2026-05-26,0,Munich,z500,haut,battu,mensuel,5940,5910,2026-05-25
+2026-05-26,0,Nîmes,z500,haut,presque,mensuel,5908,5920,2001-05-29
+2026-05-26,12,Payerne,ep,haut,battu,mensuel,5702,5701,2001-05-29
+2026-05-26,0,Payerne,iso,haut,presque,mensuel,4253,4324,1996-05-30
+2026-05-26,0,Payerne,z500,haut,battu,mensuel,5940,5936,2026-05-25
+2026-05-26,0,Schleswig,t500,haut,battu,mensuel,-11.5,-11.9,1979-05-31
+2026-05-26,0,Stuttgart,iso,haut,battu,mensuel,4294,4243,1969-05-14
+2026-05-26,0,Stuttgart,t500,haut,presque,mensuel,-11.5,-10.9,2005-05-28
+2026-05-26,0,Stuttgart,z500,haut,battu,mensuel,5930,5920,2026-05-25
+2026-05-26,12,Trappes,ep,haut,presque,mensuel,5686,5705,2017-05-29
+2026-05-26,12,Trappes,iso,haut,battu,mensuel,4231,4210,1996-05-30
+2026-05-26,12,Trappes,t500,haut,presque,mensuel,-11.1,-10.7,2020-05-26
+2026-05-26,0,Valentia,ep,haut,presque,mensuel,5648,5650,2007-05-17
+2026-05-26,0,Valentia,t850,haut,presque,mensuel,15.2,16,1965-05-12
+2026-05-26,0,Valentia,z500,haut,presque,mensuel,5880,5890,1991-05-22
+2026-05-26,0,Vienne,t500,haut,presque,mensuel,-11.2,-10.5,1996-05-31
+2026-05-27,12,Camborne,t850,haut,battu,mensuel,17.2,16.4,2026-05-27
+2026-05-27,12,Payerne,iso,haut,presque,mensuel,4308,4324,1996-05-30
+2026-05-27,0,Valentia,ep,haut,presque,mensuel,5649,5650,2007-05-17
+2026-05-27,0,Valentia,t850,haut,presque,mensuel,15.4,16,1965-05-12
+2026-05-28,0,Bordeaux,t850,haut,presque,mensuel,20.4,21,2017-05-28
+2026-05-28,12,Brest,t850,haut,battu,mensuel,19.2,17.7,2026-05-26
+2026-05-29,0,Bordeaux,ep,haut,presque,mensuel,5716,5735,2001-05-29
+2026-05-29,0,Trappes,t850,haut,presque,mensuel,18.1,18.4,2017-05-29
+2026-05-30,0,Madrid,t850,haut,presque,mensuel,23.4,23.8,2022-05-21
+2026-05-30,0,Trappes,t850,haut,presque,mensuel,18.1,18.4,2017-05-29
+2026-05-31,12,La Corogne,t500,haut,presque,mensuel,-9.1,-8.3,2009-05-05
+2026-05-31,12,Stuttgart,eau,haut,presque,mensuel,32.7,34.5,1986-05-21
+2026-06-04,12,Murcie,t500,haut,presque,mensuel,-5.5,-4.9,2017-06-11
+2026-06-05,12,Murcie,iso,haut,presque,mensuel,5021,5108,2017-06-11
+2026-06-18,0,Santander,eau,haut,presque,mensuel,39.7,40.7,2019-06-26
+2026-06-21,12,Murcie,z500,haut,presque,mensuel,5979,5980,2025-06-28
+2026-06-22,0,Bordeaux,z500,haut,presque,mensuel,5965,5980,2025-06-28
+2026-06-22,0,Camborne,z500,haut,presque,mensuel,5920,5940,2019-06-28
+2026-06-22,0,Essen,z500,haut,presque,mensuel,5920,5940,2019-06-27
+2026-06-22,0,Madrid,z500,haut,presque,mensuel,5960,5980,1981-06-13
+2026-06-22,0,Murcie,z500,haut,presque,mensuel,5976,5980,2025-06-28
+2026-06-22,0,Santander,z500,haut,presque,mensuel,5953,5970,2025-06-28
+2026-06-23,0,Camborne,z500,haut,presque,mensuel,5920,5940,2019-06-28
+2026-06-23,12,La Corogne,ep,haut,presque,absolu,5790,5804,1978-09-22
+2026-06-23,12,La Corogne,t850,haut,presque,mensuel,24,25,1981-06-14
+2026-06-23,0,Santander,ep,haut,égalé,mensuel,5811,5811,2019-06-27
+2026-06-23,0,Santander,z500,haut,presque,mensuel,5950,5970,2025-06-28
+2026-06-24,0,Camborne,ep,haut,presque,absolu,5765,5785,2019-06-28
+2026-06-24,0,Camborne,z500,haut,presque,mensuel,5920,5940,2019-06-28
+2026-06-24,0,La Corogne,t850,haut,battu,absolu,27.2,26.4,2022-07-16
+2026-06-24,0,Santander,ep,haut,battu,mensuel,5815,5811,2026-06-23
+2026-06-24,12,Trappes,ep,haut,presque,absolu,5779,5797,2023-09-05
+2026-06-24,12,Valentia,t850,haut,presque,mensuel,17,17.4,2017-06-21
+2026-06-25,0,Camborne,ep,haut,presque,absolu,5772,5785,2019-06-28
+2026-06-25,0,Camborne,t850,haut,presque,absolu,24.2,24.8,2019-06-28
+2026-06-25,0,De Bilt,z500,haut,presque,mensuel,5920,5940,2019-06-27
+2026-06-25,12,Essen,z500,haut,presque,mensuel,5920,5940,2019-06-27
+2026-06-25,12,Schleswig,z500,haut,presque,mensuel,5890,5900,2019-06-29
+2026-06-25,12,Stuttgart,ep,haut,presque,mensuel,5778,5798,2019-06-27
+2026-06-25,0,Trappes,ep,haut,presque,absolu,5778,5797,2023-09-05
+2026-06-25,12,Valentia,ep,haut,battu,mensuel,5728,5709,2019-06-28
+2026-06-25,12,Valentia,t850,haut,battu,mensuel,22.2,17.4,2017-06-21
+2026-06-26,0,De Bilt,t850,haut,presque,mensuel,22.2,22.6,2019-06-30
+2026-06-26,12,Essen,ep,haut,battu,mensuel,5779,5776,2019-06-30
+2026-06-26,0,Essen,t850,haut,presque,mensuel,20.4,21.2,2002-06-18
+2026-06-26,0,Essen,z500,haut,presque,mensuel,5920,5940,2019-06-27
+2026-06-26,0,Lerwick,eau,haut,presque,mensuel,31.4,33.2,2006-06-12
+2026-06-26,12,Schleswig,t850,haut,battu,mensuel,20.4,20.2,2002-06-18
+2026-06-26,0,Schleswig,z500,haut,égalé,mensuel,5900,5900,2019-06-29
+2026-06-26,12,Stuttgart,ep,haut,presque,absolu,5790,5799,1983-07-27
+2026-06-26,0,Trappes,ep,haut,presque,absolu,5778,5797,2023-09-05
+2026-06-26,12,Valentia,eau,haut,presque,mensuel,39.3,40.3,2025-06-27
+2026-06-26,12,Vienne,ep,haut,presque,mensuel,5761,5780,2024-06-30
+2026-06-27,0,De Bilt,t850,haut,presque,mensuel,22.2,22.6,2019-06-30
+2026-06-27,0,Essen,eau,haut,presque,mensuel,40.1,40.5,2013-06-20
+2026-06-27,0,Essen,ep,haut,presque,absolu,5769,5784,1983-08-01
+2026-06-27,0,Essen,t850,haut,battu,mensuel,23,21.2,2002-06-18
+2026-06-27,12,Lindenberg,ep,haut,battu,mensuel,5787,5781,2019-06-26
+2026-06-27,0,Lindenberg,t850,haut,battu,mensuel,21,20.6,2016-06-24
+2026-06-27,12,Lindenberg,z500,haut,presque,absolu,5930,5950,2020-09-15
+2026-06-27,12,Munich,ep,haut,presque,absolu,5805,5821,2019-06-30
+2026-06-27,12,Payerne,ep,haut,presque,mensuel,5792,5799,1968-06-30
+2026-06-27,0,Santander,eau,haut,battu,mensuel,43.9,40.7,2019-06-26
+2026-06-27,12,Schleswig,eau,haut,battu,mensuel,41.6,40.8,1987-06-29
+2026-06-27,0,Schleswig,ep,haut,battu,mensuel,5762,5759,2019-06-30
+2026-06-27,0,Schleswig,iso,haut,presque,mensuel,4497,4511,2019-06-29
+2026-06-27,0,Schleswig,t850,haut,battu,mensuel,20.8,20.4,2026-06-26
+2026-06-27,12,Stuttgart,ep,haut,égalé,mensuel,5798,5798,2019-06-27
+2026-06-27,0,Stuttgart,t850,haut,presque,mensuel,22.6,23,2022-06-19
+2026-06-27,12,Vienne,ep,haut,presque,mensuel,5778,5780,2024-06-30
+2026-06-28,0,De Bilt,eau,haut,battu,mensuel,41.1,40.4,1975-06-24
+2026-06-28,0,Essen,ep,haut,égalé,absolu,5784,5784,1983-08-01
+2026-06-28,0,Essen,t850,haut,battu,mensuel,24.4,23,2026-06-27
+2026-06-28,12,Lindenberg,ep,haut,battu,absolu,5804,5795,2012-08-20
+2026-06-28,0,Lindenberg,t850,haut,battu,mensuel,23,21,2026-06-27
+2026-06-28,0,Lindenberg,z500,haut,presque,mensuel,5920,5940,2019-06-26
+2026-06-28,0,Munich,ep,haut,presque,absolu,5801,5821,2019-06-30
+2026-06-28,0,Stuttgart,ep,haut,battu,absolu,5802,5799,1983-07-27
+2026-06-28,0,Stuttgart,t850,haut,battu,mensuel,24.2,23,2022-06-19
+2026-06-28,12,Vienne,ep,haut,battu,mensuel,5793,5780,2024-06-30
+2026-06-28,12,Vienne,t850,haut,presque,mensuel,22.2,23,2022-06-20
+2026-06-29,12,Munich,eau,haut,presque,mensuel,35.1,35.7,2008-06-26
+2026-06-29,0,Vienne,t850,haut,presque,mensuel,22,23,2022-06-20
+2026-06-30,0,La Corogne,iso,haut,battu,mensuel,4993,4962,1966-06-27
+2026-06-30,0,Munich,eau,haut,presque,mensuel,35.4,35.7,2008-06-26
+2026-07-02,0,Santander,z500,haut,presque,mensuel,5964,5970,1989-07-26
+2026-07-04,12,Bordeaux,z500,haut,presque,mensuel,5957,5968,1964-07-15
+2026-07-04,12,La Corogne,ep,haut,presque,mensuel,5778,5797,1999-07-09
+2026-07-04,12,Santander,z500,haut,presque,mensuel,5969,5970,1989-07-26
+2026-07-05,0,Bordeaux,z500,haut,presque,mensuel,5956,5968,1964-07-15
+2026-07-05,0,La Corogne,ep,haut,presque,absolu,5788,5804,1978-09-22
+2026-07-05,0,Santander,z500,haut,battu,mensuel,5971,5970,1989-07-26
+2026-07-06,0,La Corogne,ep,haut,presque,absolu,5784,5804,1978-09-22
+2026-07-15,12,Lerwick,z500,haut,presque,absolu,5920,5930,2024-09-18
+2026-07-16,12,Murcie,ep,haut,presque,absolu,5852,5867,2023-07-11
+2026-07-21,12,Murcie,ep,haut,presque,absolu,5853,5867,2023-07-11
+2026-07-22,12,Murcie,t850,haut,battu,absolu,31.6,31,2023-07-11
+2026-07-22,12,Murcie,z500,haut,presque,mensuel,6001,6020,2023-07-10
+2026-07-23,12,Murcie,ep,haut,presque,absolu,5863,5867,2023-07-11
+2026-07-23,0,Murcie,z500,haut,presque,absolu,6004,6023,2021-08-14
+2026-07-24,12,Murcie,ep,haut,presque,absolu,5852,5867,2023-07-11
+2026-07-26,12,Camborne,t500,haut,presque,mensuel,-5.5,-5.3,1999-07-24
+2026-07-26,0,Valentia,iso,haut,presque,mensuel,4837,4907,2001-07-30
+2026-07-26,12,Valentia,t500,haut,presque,mensuel,-6.3,-6.1,2001-07-30
+2026-07-27,12,Bordeaux,iso,haut,presque,absolu,5314,5319,2005-08-28
+2026-07-27,12,Bordeaux,t500,haut,presque,mensuel,-4.7,-3.9,1989-07-26
+2026-07-27,0,Brest,t500,haut,presque,mensuel,-5.9,-5.3,1999-07-24
+2026-07-27,0,Trappes,t500,haut,presque,mensuel,-6.7,-5.7,1995-07-19
+2026-07-27,12,Valentia,eau,haut,presque,mensuel,39.8,41.2,2020-07-30
+2026-07-29,0,Munich,z500,haut,presque,mensuel,5920,5940,2015-07-04
+2026-07-29,12,Murcie,z500,haut,presque,absolu,6007,6023,2021-08-14
+2026-07-30,0,Murcie,z500,haut,presque,absolu,6015,6023,2021-08-14
+2026-08-03,12,Munich,ep,haut,presque,mensuel,5780,5790,1992-08-09
+2026-08-03,12,Vienne,ep,haut,presque,mensuel,5776,5793,2017-08-02
+2026-08-04,12,Munich,ep,haut,presque,mensuel,5781,5790,1992-08-09
+2026-08-04,0,Munich,t850,haut,presque,mensuel,24,25,1983-08-01
+2026-08-04,12,Vienne,ep,haut,battu,mensuel,5800,5793,2017-08-02
+2026-08-05,12,Lindenberg,eau,haut,presque,mensuel,41.6,43.1,2024-08-15
+2026-08-05,0,Schleswig,eau,haut,battu,absolu,44.4,42.7,2021-07-15
+2026-08-06,0,Lindenberg,eau,haut,presque,mensuel,41.1,43.1,2024-08-15
+2026-08-06,12,Munich,eau,haut,égalé,mensuel,39.5,39.5,2023-08-15
+2026-08-13,0,Munich,z500,haut,presque,mensuel,5930,5950,2023-08-22
+2026-08-18,12,Bordeaux,t500,haut,presque,absolu,-4.4,-3.6,2023-08-02
+2026-08-18,0,Brest,t500,haut,presque,mensuel,-5.9,-4.9,1989-08-11
+2026-08-18,12,La Corogne,ep,haut,presque,mensuel,5782,5801,2022-08-24
+2026-08-18,12,Nîmes,iso,haut,presque,mensuel,5155,5215,2015-08-06
+2026-08-18,12,Nîmes,t500,haut,presque,mensuel,-4.7,-3.9,1970-08-11
+2026-08-19,0,Nîmes,iso,haut,presque,mensuel,5188,5215,2015-08-06
+2026-08-19,0,Nîmes,t500,haut,presque,mensuel,-4.7,-3.9,1970-08-11
+2026-08-28,0,Munich,ep,haut,presque,mensuel,5781,5790,1992-08-09
+2026-08-28,0,Munich,t850,haut,presque,mensuel,24.2,25,1983-08-01
+2026-08-28,12,Vienne,ep,haut,presque,mensuel,5792,5800,2026-08-04
+2026-08-29,0,Vienne,eau,haut,battu,absolu,45.4,44.7,2024-08-13
+2026-09-02,12,Murcie,z500,haut,presque,mensuel,5978,5990,1988-09-06
+2026-09-03,12,Murcie,z500,haut,battu,mensuel,6005,5990,1988-09-06
+2026-09-03,12,Santander,z500,haut,presque,absolu,5975,5990,2016-08-07
+2026-09-04,0,Bordeaux,ep,haut,presque,mensuel,5774,5789,2023-09-04
+2026-09-04,0,Madrid,z500,haut,presque,mensuel,5993,6008,1966-09-05
+2026-09-04,12,Murcie,ep,haut,presque,mensuel,5818,5832,2016-09-06
+2026-09-04,0,Murcie,z500,haut,battu,mensuel,6007,6005,2026-09-03
+2026-09-04,0,Nîmes,ep,haut,presque,mensuel,5777,5793,1970-09-06
+2026-09-06,0,Bordeaux,t850,haut,presque,mensuel,23.4,23.7,2023-09-04
+2026-09-06,12,Nîmes,t850,haut,presque,mensuel,23.1,23.2,1987-09-14
+2026-09-07,0,Payerne,t850,haut,battu,mensuel,22.1,21.4,1975-09-17
+2026-09-12,0,Santander,iso,haut,presque,mensuel,5205,5290,2017-09-05
+2026-09-12,0,Santander,t500,haut,presque,mensuel,-4.9,-4.3,2012-09-13
+2026-09-13,0,De Bilt,eau,haut,presque,mensuel,39.2,40.7,1998-09-03
+2026-09-14,0,La Corogne,ep,haut,presque,absolu,5786,5804,1978-09-22
+2026-09-21,12,Camborne,z500,haut,presque,mensuel,5950,5970,1983-09-25
+2026-09-21,0,Santander,z500,haut,battu,mensuel,5981,5980,2006-09-04
+2026-09-30,12,Lerwick,eau,haut,presque,mensuel,34.3,35.6,1999-09-02
+2026-09-30,12,Trappes,eau,haut,presque,mensuel,41.4,41.6,1970-09-08
+2026-10-01,0,De Bilt,eau,haut,battu,mensuel,39.1,36.9,2005-10-01
+2026-10-01,12,Essen,eau,haut,battu,mensuel,37.2,35.6,2021-10-19
+2026-10-02,12,Murcie,eau,haut,battu,mensuel,45.3,41.4,2017-10-02
+2026-10-11,12,Valentia,t500,haut,presque,mensuel,-8.3,-7.3,1997-10-02
+2026-10-12,12,Brest,ep,haut,presque,mensuel,5692,5712,1995-10-08
+2026-10-12,12,Camborne,ep,haut,presque,mensuel,5685,5703,1995-10-08
+2026-10-19,12,Lerwick,iso,haut,presque,mensuel,4070,4163,2015-10-01
+2026-10-19,12,Lerwick,t500,haut,presque,mensuel,-10.9,-9.9,1995-10-09
+2026-10-27,0,Payerne,t500,haut,presque,mensuel,-8.3,-7.4,2019-10-08
+2026-10-27,0,Trappes,t500,haut,battu,mensuel,-7,-7.5,1997-10-02
+2026-11-09,12,Murcie,eau,haut,battu,mensuel,38.2,38,2021-11-01
+2026-11-12,0,Murcie,eau,haut,battu,mensuel,39.6,38.2,2026-11-09
+2026-11-17,0,La Corogne,ep,haut,presque,mensuel,5667,5684,1992-11-06
+2026-11-17,12,Murcie,iso,haut,presque,mensuel,4728,4780,1985-11-07
+2026-11-17,12,Murcie,t500,haut,presque,mensuel,-8.4,-8.1,1985-11-06
+2026-11-17,0,Santander,ep,haut,presque,mensuel,5676,5691,2009-11-01
+2026-12-01,0,Camborne,eau,haut,presque,mensuel,30.7,31.7,1993-12-19
+2026-12-01,0,Valentia,eau,haut,presque,mensuel,32.3,32.5,2023-12-24
+2026-12-12,0,Madrid,t500,haut,égalé,mensuel,-10.5,-10.5,1979-12-11
+2026-12-14,12,Valentia,eau,haut,presque,mensuel,30.8,32.5,2023-12-24
+2026-12-15,12,Schleswig,eau,haut,presque,mensuel,26.7,28.3,2025-12-10
+2026-12-26,0,De Bilt,t850,haut,presque,mensuel,11.6,11.8,1975-12-27
+2026-12-26,12,Madrid,t850,haut,presque,mensuel,15.1,15.2,2011-12-23
+2026-12-26,12,Murcie,z500,haut,presque,mensuel,5900,5910,2024-12-17
+2026-12-26,12,Payerne,ep,haut,presque,mensuel,5570,5573,1985-12-03
+2026-12-26,12,Payerne,iso,haut,presque,mensuel,3717,3784,1963-12-29
+2026-12-26,12,Santander,z500,haut,presque,mensuel,5883,5900,2023-12-17
+2026-12-26,12,Schleswig,iso,haut,presque,mensuel,3454,3490,1983-12-28
+2026-12-27,12,Santander,t500,haut,battu,mensuel,-10.8,-11.1,2018-12-07
+2026-12-27,12,Valentia,t500,haut,presque,mensuel,-11.7,-11.5,2023-12-17
