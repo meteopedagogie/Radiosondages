@@ -1,0 +1,41 @@
+name: Suivi des radiosondages
+
+on:
+  schedule:
+    - cron: "23 14 * * *"   # 9 h 23 a Lima, apres le sondage de midi de Meteo-France
+  workflow_dispatch:
+    inputs:
+      reconstruire:
+        description: Retelecharger tout l'historique
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency: suivi
+
+jobs:
+  suivi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install -r requirements.txt
+      - name: Mettre a jour
+        run: python radiosondages.py ${{ inputs.reconstruire && '--reconstruire' || '' }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Enregistrer
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md donnees images
+          git diff --cached --quiet || (git commit -qm "Mise a jour radiosondages" && git push)
