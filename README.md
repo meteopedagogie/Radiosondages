@@ -11,6 +11,7 @@ Dernier sondage commun : **27 décembre 2026 à 12 h UTC**.
 
 ## Presque records des 30 derniers jours
 
+- 28 décembre 2026 : **Nîmes** – Température à 500 hPa : −11,4 °C, à 0,7 °C du record de décembre (−10,7 °C, 22 décembre 1991)
 - 27 décembre 2026 : **Valentia** – Température à 500 hPa : −11,7 °C, à 0,2 °C du record de décembre (−11,5 °C, 17 décembre 2023)
 - 26 décembre 2026 : **De Bilt** – Température à 850 hPa : 11,6 °C, à 0,2 °C du record de décembre (11,8 °C, 27 décembre 1975)
 - 26 décembre 2026 : **Madrid** – Température à 850 hPa : 15,1 °C, à 0,1 °C du record de décembre (15,2 °C, 23 décembre 2011)
@@ -45,6 +46,7 @@ Entre parenthèses, l'écart à la normale 1991-2020 pour la période de l'anné
 | Munich | 993 m (−391) | −2,5 °C (−1,4) | −21,9 °C (+2,7) | 5 540 m (+10) | 5 354 m (−12) | 12,5 mm (+3,8) | – |
 | Vienne | 1 367 m (+169) | −0,7 °C (+1,4) | −20,9 °C (+4,2) | 5 569 m (+65) | 5 413 m (+65) | 15,4 mm (+6,2) | +1,0 °C |
 | Payerne | 1 252 m (−368) | −2,2 °C (−2,1) | −18,1 °C (+5,3) | 5 579 m (+19) | 5 360 m (−25) | 11,0 mm (+1,5) | – |
+| Brest | 3 478 m (+1 557) | 2,1 °C (+0,4) | −11,3 °C (+11,0) | 5 777 m (+210) | 5 553 m (+126) | 23,3 mm (+10,3) | +1,4 °C |
 | Nîmes | 1 834 m (−261) | 0,2 °C (−2,1) | −14,5 °C (+7,1) | 5 689 m (+86) | 5 497 m (+59) | 12,9 mm (+0,9) | – |
 | Santander | 3 073 m (+776) | 2,2 °C (−1,7) | −10,8 °C (+9,6) | 5 829 m (+188) | 5 544 m (+76) | 21,5 mm (+8,7) | +2,0 °C |
 | La Corogne | 3 365 m (+963) | 6,7 °C (+2,7) | −9,9 °C (+10,1) | 5 873 m (+226) | 5 568 m (+84) | 21,8 mm (+7,5) | +2,6 °C |
