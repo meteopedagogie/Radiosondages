@@ -375,10 +375,10 @@ def normale(D, s, c, k):
     return sum(v) / len(v) if len(v) >= 300 else None
 
 
-def derniere_heure(D):
-    """Dernière heure de sondage disponible dans au moins 14 stations."""
+def derniere_heure(D, heure=None):
+    """Dernier sondage disponible dans au moins 14 stations ; heure = 0 ou 12 pour n'en garder qu'une."""
     k = max(max(d) for d in D.values()) // 12 * 12
-    while sum(k in d for d in D.values()) < 14:
+    while sum(k in d for d in D.values()) < 14 or heure not in (None, k % 24):
         k -= 12
     return k
 
@@ -439,7 +439,10 @@ def readme(C, J, k, N, retards):
     T += ["", f"**En {j.year} :** {sum(l['portee'] == 'absolu' for l in an)} records absolus et {sum(l['portee'] != 'absolu' for l in an)} records mensuels battus ou égalés.", ""]
     T += ["## Presque records des 30 derniers jours", ""]
     T += [f"- {date_fr(dt.date.fromisoformat(l['date']))} : {phrase(l)}" for l in P] or ["Aucun."]
-    T += ["", "## Cartes du jour", "", "![Isotherme 0 °C](images/carte_isotherme.png)", "", "![Température à 850 hPa](images/carte_850.png)", "",
+    T += ["", "## Cartes du jour", "", "### Isotherme 0 °C", "", "| 0 h UTC | 12 h UTC |", "|---|---|",
+          "| ![Isotherme 0 °C à 0 h](images/carte_isotherme_00h.png) | ![Isotherme 0 °C à 12 h](images/carte_isotherme_12h.png) |", "",
+          "### Température à 850 hPa", "", "| 0 h UTC | 12 h UTC |", "|---|---|",
+          "| ![850 hPa à 0 h](images/carte_850_00h.png) | ![850 hPa à 12 h](images/carte_850_12h.png) |", "",
           "## Dernières mesures", "", "Entre parenthèses, l'écart à la normale 1991-2020 pour la période de l'année.", "",
           "| Station | Isotherme 0 °C | 850 hPa | 500 hPa | Géopotentiel 500 | Épaisseur | Eau précipitable | Inversion basse |", "|---|---|---|---|---|---|---|---|"]
     for s in STATIONS:
@@ -480,8 +483,10 @@ def main():
     M = {(s, c): C.record(s, c, jour(k).month, douteux=True) for s in D for c in list(MESURES)[:6]}
     images.tableau("images/records_absolus.png", "Radiosondages : records absolus par le haut", A, D, k, a_confirmer)
     images.tableau("images/records_mois.png", f"Radiosondages : records de {MOIS[jour(k).month - 1]} par le haut", M, D, k, a_confirmer)
-    images.carte("images/carte_isotherme.png", "iso", D, N, k)
-    images.carte("images/carte_850.png", "t850", D, N, k)
+    for h in (0, 12):                      # une carte pour 0 h, une pour midi
+        kh = derniere_heure(D, h)
+        for c, nom in (("iso", "isotherme"), ("t850", "850")):
+            images.carte(f"images/carte_{nom}_{h:02d}h.png", c, D, N if kh == k else {(s, c): normale(D, s, c, kh) for s in D}, kh)
     images.evolution("images/evolution_ete.png", ete(D))
     readme(C, J, k, N, retards)
     with open(ETAT, "w", encoding="utf-8") as f:
