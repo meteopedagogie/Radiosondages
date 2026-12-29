@@ -27,9 +27,17 @@ Dernier sondage commun : **27 décembre 2026 à 12 h UTC**.
 
 ## Cartes du jour
 
-![Isotherme 0 °C](images/carte_isotherme.png)
+### Isotherme 0 °C
 
-![Température à 850 hPa](images/carte_850.png)
+| 0 h UTC | 12 h UTC |
+|---|---|
+| ![Isotherme 0 °C à 0 h](images/carte_isotherme_00h.png) | ![Isotherme 0 °C à 12 h](images/carte_isotherme_12h.png) |
+
+### Température à 850 hPa
+
+| 0 h UTC | 12 h UTC |
+|---|---|
+| ![850 hPa à 0 h](images/carte_850_00h.png) | ![850 hPa à 12 h](images/carte_850_12h.png) |
 
 ## Dernières mesures
 
