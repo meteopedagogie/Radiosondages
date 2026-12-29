@@ -92,8 +92,8 @@ def ecrire_series(chemin, S):
 
 def lire_series(chemin):
     with gzip.open(chemin, "rt") as f:
-        next(f)
-        return {int(l[0]): {c: float(v) if v else None for c, v in zip(CHAMPS, l[1:])} for l in csv.reader(f)}
+        noms, vide = next(f).strip().split(",")[1:], dict.fromkeys(CHAMPS)   # z850 manque dans les fichiers les plus anciens
+        return {int(l[0]): {**vide, **{c: float(v) if v else None for c, v in zip(noms, l[1:])}} for l in csv.reader(f)}
 
 
 def charger(etat, reconstruire):
@@ -131,7 +131,8 @@ def meteofrance(D):
     connus = {}
     if os.path.exists(DIRECT):
         with open(DIRECT, encoding="utf-8", newline="") as f:
-            for l in csv.DictReader(f):
+            lignes = csv.DictReader(f)
+            for l in lignes if set(CHAMPS) <= set(lignes.fieldnames or ()) else ():   # ancien format : on retélécharge
                 connus[l["station"], int(l["heure"])] = {c: float(l[c]) if l[c] else None for c in CHAMPS}
     maintenant = dt.datetime.now(dt.timezone.utc)
     fin = maintenant.date().toordinal() * 24 + maintenant.hour
@@ -229,9 +230,15 @@ class Controle:
 
     def record(self, s, c, mois, sens=1, avant=None, douteux=False):
         """Heure du record parmi les sondages contrôlés, avant une heure donnée."""
+        trouve = None
         for k in self.ordre(s, c, mois, sens):
+            if trouve is not None and self.D[s][k][c] != self.D[s][trouve][c]:
+                break
             if (avant is None or k < avant) and (douteux or not a_confirmer(s, k)) and self.bon(s, k, c):
-                return k
+                trouve = k
+                if avant is None:      # tableaux : date la plus récente ; alertes : la première fois que la valeur a été atteinte
+                    break
+        return trouve
 
 
 def a_confirmer(s, k):
@@ -427,13 +434,15 @@ def ete(D):
     return E
 
 
-def readme(C, J, k, N, retards):
+def readme(C, J, k, N, retards, recents):
     D, j = C.D, jour(k)
     fin = str(j - dt.timedelta(30))
     R = sorted((l for l in J if l["statut"] != "presque" and l["date"] >= fin), key=lambda l: l["date"], reverse=True)
     P = sorted((l for l in J if l["statut"] == "presque" and l["date"] >= fin), key=lambda l: l["date"], reverse=True)
     an = [l for l in J if l["date"][:4] == str(j.year) and l["statut"] != "presque"]
     T = ["# Radiosondages : 19 stations d'Europe de l'Ouest", "", f"Dernier sondage commun : **{date_fr(j)} à {k % 24} h UTC**.", ""]
+    if recents:
+        T += ["## Records et presque records des derniers jours", "", "![Records et presque records des derniers jours](images/carte_records_recents.png)", ""]
     T += ["## Records des 30 derniers jours", ""]
     T += [f"- {date_fr(dt.date.fromisoformat(l['date']))} : {phrase(l)}" for l in R] or ["Aucun record battu ni égalé."]
     T += ["", f"**En {j.year} :** {sum(l['portee'] == 'absolu' for l in an)} records absolus et {sum(l['portee'] != 'absolu' for l in an)} records mensuels battus ou égalés.", ""]
@@ -488,7 +497,8 @@ def main():
         for c, nom in (("iso", "isotherme"), ("t850", "850")):
             images.carte(f"images/carte_{nom}_{h:02d}h.png", c, D, N if kh == k else {(s, c): normale(D, s, c, kh) for s in D}, kh)
     images.evolution("images/evolution_ete.png", ete(D))
-    readme(C, J, k, N, retards)
+    recents = images.recents("images/carte_records_recents.png", J, D)
+    readme(C, J, k, N, retards, recents)
     with open(ETAT, "w", encoding="utf-8") as f:
         json.dump({**etat, "dernier_sondage": f"{jour(k)} {k % 24}h"}, f, ensure_ascii=False, indent=1)
     alerter(nouveaux, max(max(d) for d in D.values()))

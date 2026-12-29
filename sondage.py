@@ -15,8 +15,8 @@ STATIONS = {  # nom: (identifiant IGRA, latitude, longitude, altitude, début de
     "Murcie": ("SPM00008430", 38.0019, -1.1708, 61, 1985)}
 FRANCE = ("Brest", "Trappes", "Bordeaux", "Nîmes")
 OUEST = ("Lerwick", "Valentia", "Camborne", "Brest", "La Corogne")
-# iso : isotherme 0 °C ; t850, t500 ; z500 ; ep : épaisseur 1000-500 ; eau ; v300 ; inv : inversion ; hyd : contrôle ; v400, v250
-CHAMPS = "iso t850 t500 z500 ep eau v300 inv hyd v400 v250".split()
+# iso : isotherme 0 °C ; t850, t500 ; z500 ; ep : épaisseur 1000-500 ; eau ; v300 ; inv : inversion ; hyd : contrôle ; v400, v250 ; z850 : altitude du niveau 850 hPa
+CHAMPS = "iso t850 t500 z500 ep eau v300 inv hyd v400 v250 z850".split()
 R = 29.27   # constante de l'air sec divisée par la pesanteur (m/K)
 
 
@@ -50,6 +50,7 @@ def mesures(niveaux, altitude):
     vide = (0, None, None, None, None, False)
     n1000, n850, n700, n500 = (a.get(p, vide) for p in (100000, 85000, 70000, 50000))
     r["t850"], r["t500"], r["z500"] = n850[2], n500[2], n500[1]
+    r["z850"] = n850[1]
     for p in (400, 300, 250):
         r[f"v{p}"] = a.get(p * 100, vide)[4]
     temp = [n for n in niv if n[2] is not None]
@@ -98,7 +99,7 @@ def mesures(niveaux, altitude):
                 break
             froid = min(froid, n[2])
             r["inv"] = max(r["inv"], n[2] - froid)
-    arrondi = {"iso": 0, "z500": 0, "ep": 0}
+    arrondi = {"iso": 0, "z500": 0, "ep": 0, "z850": 0}
     return {k: None if v is None else round(v, arrondi.get(k, 1)) for k, v in r.items()}
 
 

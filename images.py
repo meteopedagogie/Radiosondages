@@ -131,6 +131,154 @@ def carte(chemin, c, D, N, k):
     plt.close(fig)
 
 
+TEINTES = {"t500": ("#2a78d6", "Température à 500 hPa", "z500"), "t850": ("#eb6834", "Température à 850 hPa", "z850"),
+           "iso": ("#1baf7a", "Isotherme 0 °C", None), "eau": ("#4a3aa7", "Eau précipitable", None)}
+JOURS = 4             # période couverte par la carte des derniers records
+
+
+def milliers(v):
+    return f"{v:,.0f}".replace(",", "\u202f")
+
+
+def recents(chemin, J, D):
+    """Carte des records et presque records des derniers jours : la mesure la plus marquante de chaque station. Renvoie False s'il n'y a rien."""
+    import datetime as dt
+    from radiosondages import MESURES, date_fr, force, jour, nb
+    fin = jour(max(max(d) for d in D.values()))
+    debut = fin - dt.timedelta(JOURS - 1)
+    choix = {}
+    for l in J:
+        c = l["mesure"]
+        if c not in TEINTES or not str(debut) <= l["date"] <= str(fin):
+            continue
+        seuil = MESURES[c][3]
+        rang = (force(l), -abs(float(l["reference"]) - float(l["valeur"])) / seuil if l["statut"] == "presque" else 1,
+                -list(TEINTES).index(c), float(l["valeur"]) * (1 if l["sens"] == "haut" else -1))
+        if l["station"] not in choix or rang > choix[l["station"]][0]:
+            choix[l["station"]] = rang, l
+    if not choix:
+        if os.path.exists(chemin):
+            os.remove(chemin)
+        return False
+    index = {(l["station"], l["mesure"], l["sens"], l["date"]): l for l in J if l["statut"] != "presque"}
+    L = []
+    for _, l in sorted(choix.values(), key=lambda x: x[0], reverse=True):
+        l = dict(l)                      # record battu plusieurs jours de suite : on remonte à celui d'avant l'épisode
+        while l["statut"] != "presque":
+            veille = index.get((l["station"], l["mesure"], l["sens"], l["date_reference"]))
+            if not veille or l["date_reference"] < str(debut - dt.timedelta(6)) or veille["date_reference"] >= l["date_reference"]:
+                break
+            l["reference"], l["date_reference"] = veille["reference"], veille["date_reference"]
+        L.append(l)
+    fig = plt.figure(figsize=(10.8, 13.5), dpi=150, facecolor=FOND)
+    ax = fig.add_axes([.03, .075, .94, .755])
+    ax.set_facecolor("#dfeaf3")
+    with open(os.path.join(ICI, "carto", "europe.json")) as f:
+        for p in json.load(f):
+            ax.fill(*lambert(*np.array(p).T), fc="#f3f1ea", ec="#b3b0a6", lw=.7)
+    ax.set_aspect("equal")
+    # cadre serré sur les stations concernées, sans zoomer à l'excès
+    P = {l["station"]: lambert(STATIONS[l["station"]][2], STATIONS[l["station"]][1]) for l in L}
+    X, Y = [p[0] for p in P.values()], [p[1] for p in P.values()]
+    forme = (.755 * 13.5) / (.94 * 10.8)
+    large = max(1900, max(X) - min(X) + 850, (max(Y) - min(Y) + 700) / forme)
+    x0, y0 = (max(X) + min(X) - large) / 2, (max(Y) + min(Y) - large * forme) / 2
+    y0 = min(y0, float(lambert(3, 68.4)[1]) - large * forme)      # le fond de carte s'arrête à 70° N
+    ax.set(xlim=(x0, x0 + large), ylim=(y0, y0 + large * forme), xticks=[], yticks=[])
+    for b in ax.spines.values():
+        b.set_visible(False)
+    e = 1 if len(L) <= 8 else .84 if len(L) <= 12 else .7      # taille des textes
+    fig.canvas.draw()
+    rendu, px, cadre = fig.canvas.get_renderer(), fig.dpi / 72, ax.get_window_extent()
+    centres = {s: ax.transData.transform(p) for s, p in P.items()}
+    halo = [patheffects.withStroke(linewidth=4, foreground="white")]
+    pris = [(x - 20 * px, y - 20 * px, x + 20 * px, y + 20 * px) for x, y in centres.values()]
+
+    def lignes(l):
+        c, v, r = l["mesure"], float(l["valeur"]), float(l["reference"])
+        m = D[l["station"]].get(dt.date.fromisoformat(l["date"]).toordinal() * 24 + int(l["heure"])) or {}
+        niveau = m.get(TEINTES[c][2]) if TEINTES[c][2] else None
+        d, an = dt.date.fromisoformat(l["date"]), l["date_reference"][:4]
+        quoi = "absolu" if l["portee"] == "absolu" else ""
+        T = [(l["station"], 15, True, ENCRE, None), (nb(v, c) + (f"   à {milliers(niveau)} m" if niveau else ""), 20, True, ENCRE, None)]
+        if l["statut"] == "presque":
+            T.append((f"à {nb(abs(r - v), c)} du record{' ' + quoi if quoi else ''} ({nb(r, c)} en {an})", 12, False, ENCRE, None))
+        else:
+            mois = date_fr(d, False).split()[1].upper()
+            genre = "ABSOLU" if quoi else ("D’" if mois[0] in "AO" else "DE ") + mois
+            froid = l["sens"] == "bas"
+            T.append((f"RECORD {genre} {l['statut'].upper()}" + (" (FROID)" if froid else ""), 12, True, "white", "#1c4f9c" if froid else "#b3261e"))
+            T.append((f"ancien : {nb(r, c)} en {an}", 11.5, False, GRIS, None))
+            if len(L) > 8:                # carte chargée : référence et date sur la même ligne
+                return T[:-1] + [(f"ancien : {nb(r, c)} en {an} ; {d.day} {date_fr(d, False).split()[1]}, {l['heure']} h", 11.5, False, GRIS, None)]
+        return T + [(f"{date_fr(d, False)}, {l['heure']} h", 11.5, False, GRIS, None)]
+
+    B = []
+    for l in L:
+        T, blocs, large_b, haut = lignes(l), [], 0, 0
+        for t, taille, gras, coul, fond in T:
+            z = fig.text(0, 0, t, fontsize=taille * e, weight="bold" if gras else "normal")
+            w = z.get_window_extent(rendu).width
+            z.remove()
+            h = taille * e * px * (1.75 if fond else 1.42)
+            blocs.append((t, taille * e, gras, coul, fond, haut, h))
+            large_b, haut = max(large_b, w + (10 * px if fond else 0)), haut + h
+        x, y = centres[l["station"]]
+        possibles = []
+        for ecart in (21, 32, 46, 62, 82, 105):
+            g = ecart * px
+            for u in (0, .25, .5, .75, 1):          # étiquette à droite, à gauche, au-dessus, au-dessous, plus ou moins décalée
+                for bx, by in ((x + g, y - u * haut), (x - g - large_b, y - u * haut), (x - u * large_b, y + g), (x - u * large_b, y - g - haut)):
+                    q = (bx, by, bx + large_b, by + haut)
+                    dehors = max(0, cadre.x0 + 6 - q[0]) + max(0, q[2] - cadre.x1 + 6) + max(0, cadre.y0 + 6 - q[1]) + max(0, q[3] - cadre.y1 + 6)
+                    possibles.append((dehors * 4000 + ecart * 40 + abs(u - .5) * 400, q, ecart))
+        B.append((l, blocs, possibles))
+
+    def croise(q, p):
+        return max(0, min(q[2], p[2]) - max(q[0], p[0])) * max(0, min(q[3], p[3]) - max(q[1], p[1]))
+    hasard, mieux = np.random.default_rng(1), None
+    for essai in range(120):                        # plusieurs ordres de placement, on garde le moins encombré
+        poses, places, total = list(pris), {}, 0
+        for i in (range(len(B)) if not essai else hasard.permutation(len(B))):
+            cout, q, ecart = min((c0 + 8 * sum(croise(q, p) for p in poses), q, d) for c0, q, d in B[i][2])
+            total += cout
+            poses.append(q)
+            places[i] = q, ecart
+        if mieux is None or total < mieux[0]:
+            mieux = total, places
+    for i, (l, blocs, _) in enumerate(B):
+        x, y = centres[l["station"]]
+        b, ecart = mieux[1][i]
+        if ecart > 32:                   # étiquette éloignée : un trait la relie à son point
+            bx, by = min(max(x, b[0]), b[2]), min(max(y, b[1]), b[3])
+            ax.annotate("", (x, y), (bx, by), xycoords="figure pixels", textcoords="figure pixels", arrowprops={"arrowstyle": "-", "color": GRIS, "lw": 1.2}, zorder=4)
+        droite = b[2] <= x
+        for t, taille, gras, coul, fond, dy, h in blocs:
+            marge = 5 * px if fond else 0
+            ax.annotate(t, ((b[2] - marge) if droite else (b[0] + marge), b[3] - dy - h / 2), xycoords="figure pixels", ha="right" if droite else "left", va="center",
+                        fontsize=taille, weight="bold" if gras else "normal", color=coul, zorder=7,
+                        **({"bbox": {"boxstyle": "round,pad=.3", "fc": fond, "ec": "none"}} if fond else {"path_effects": halo}))
+        battu = l["statut"] != "presque"
+        ax.plot(*P[l["station"]], "*" if battu else "o", ms=(30 if battu else 17) * (e + 1) / 2, mfc=TEINTES[l["mesure"]][0], mec="white", mew=2, zorder=6)
+    n = sum(l["statut"] != "presque" for l in L)
+    p = len(L) - n
+    morceaux = ([f"{n} record{'s' * (n > 1)}"] if n else []) + ([f"{p} presque record{'s' * (p > 1)}"] if p else [])
+    fig.text(.03, .945, "Radiosondages : " + " et ".join(morceaux), fontsize=23.5, weight="bold", color=ENCRE)
+    fig.text(.03, .912, f"Du {date_fr(debut, debut.year != fin.year)} au {date_fr(fin)}, heures UTC ; la mesure la plus marquante de chaque station", fontsize=13, color=GRIS)
+    presentes = [c for c in TEINTES if any(l["mesure"] == c for l in L)]
+    x = .03
+    for c in presentes:
+        fig.text(x, .878, "●", fontsize=17, color=TEINTES[c][0], va="center", family="DejaVu Sans")
+        fig.text(x + .028, .879, TEINTES[c][1], fontsize=13, color=ENCRE, va="center")
+        x += .06 + len(TEINTES[c][1]) * .0088
+    if any(TEINTES[c][2] for c in presentes):
+        fig.text(.03, .849, "À côté de la température : altitude du niveau 500 ou 850 hPa", fontsize=11.5, color=GRIS, va="center")
+    pied(fig, .03)
+    fig.savefig(chemin)
+    plt.close(fig)
+    return True
+
+
 def evolution(chemin, E):
     titres = {"iso": ("Isotherme 0 °C (m)", 0), "t500": ("Température à 500 hPa (°C)", 1), "z500": ("Géopotentiel à 500 hPa (m)", 0), "eau": ("Eau précipitable (mm)", 1)}
     if not all(E.get(c) for c in titres):

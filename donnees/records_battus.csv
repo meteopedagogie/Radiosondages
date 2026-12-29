@@ -116,7 +116,7 @@ date,heure,station,mesure,sens,statut,portee,valeur,reference,date_reference
 2026-05-26,0,Valentia,t850,haut,presque,mensuel,15.2,16,1965-05-12
 2026-05-26,0,Valentia,z500,haut,presque,mensuel,5880,5890,1991-05-22
 2026-05-26,0,Vienne,t500,haut,presque,mensuel,-11.2,-10.5,1996-05-31
-2026-05-27,12,Camborne,t850,haut,battu,mensuel,17.2,16.4,2026-05-27
+2026-05-27,12,Camborne,t850,haut,battu,mensuel,17.2,16.4,2026-05-25
 2026-05-27,12,Payerne,iso,haut,presque,mensuel,4308,4324,1996-05-30
 2026-05-27,0,Valentia,ep,haut,presque,mensuel,5649,5650,2007-05-17
 2026-05-27,0,Valentia,t850,haut,presque,mensuel,15.4,16,1965-05-12
