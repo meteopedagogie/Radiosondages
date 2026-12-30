@@ -434,13 +434,45 @@ def ete(D):
     return E
 
 
+def point_du_jour(D, J, heure):
+    """Tableau du dernier sondage de 0 h ou de 12 h de chaque station : toutes les mesures, toutes les stations."""
+    signes = {3: " 🔴", 2: " 🟠", 1: " 🟡", 0: " 🟡"}
+    marques = {(l["station"], l["date"], l["heure"], l["mesure"]): signes[force(l)] for l in J}
+    fin = max(max(d) for d in D.values())
+    T = ["| Station | Sondage | Isotherme 0 °C | Température 850 hPa | Température 500 hPa | Géopotentiel 500 hPa | Épaisseur 1000-500 | Eau précipitable | Vent 300 hPa | Inversion basse |",
+         "|---|---|---|---|---|---|---|---|---|---|"]
+    for s in STATIONS:
+        k = max((x for x in D[s] if x % 24 == heure and x > fin - 5 * 24), default=None)
+        if k is None:
+            T.append(f"| **{s}** | aucun depuis 5 jours |" + " – |" * 8)
+            continue
+        m, j, cases = D[s][k], jour(k), []
+        for c in MESURES:
+            if c == "v300" and s not in OUEST:
+                cases.append("")
+            elif c == "iso" and gel_au_sol(m):
+                cases.append("gel au sol")
+            elif m[c] is None:
+                cases.append("–")
+            else:
+                n = normale(D, s, c, k)
+                cases.append(f"**{nb(m[c], c)}**" + ("" if n is None else f" ({nb(m[c] - n, c, True, False)})") + marques.get((s, str(j), str(heure), c), ""))
+        inv = f"+{m['inv']:.1f} °C".replace(".", ",") if (m["inv"] or 0) >= 1 else "–"
+        T.append(f"| **{s}** | {date_fr(j, False)} | " + " | ".join(cases) + f" | {inv} |")
+    return T
+
+
 def readme(C, J, k, N, retards, recents):
     D, j = C.D, jour(k)
     fin = str(j - dt.timedelta(30))
     R = sorted((l for l in J if l["statut"] != "presque" and l["date"] >= fin), key=lambda l: l["date"], reverse=True)
     P = sorted((l for l in J if l["statut"] == "presque" and l["date"] >= fin), key=lambda l: l["date"], reverse=True)
     an = [l for l in J if l["date"][:4] == str(j.year) and l["statut"] != "presque"]
-    T = ["# Radiosondages : 19 stations d'Europe de l'Ouest", "", f"Dernier sondage commun : **{date_fr(j)} à {k % 24} h UTC**.", ""]
+    T = ["# Radiosondages : 19 stations d'Europe de l'Ouest", "", f"Page mise à jour le **{date_fr(dt.datetime.now(dt.timezone.utc).date())}**.", "",
+         "## Le point du jour", "", "Dernier sondage disponible de chaque station, avec sa date. Entre parenthèses, l'écart à la normale 1991-2020 pour la période de l'année.", "",
+         "🔴 record absolu · 🟠 record mensuel · 🟡 presque record · – valeur absente (pour l'inversion : moins de 1 °C)", "",
+         "### Sondages de 12 h UTC", ""] + point_du_jour(D, J, 12) + ["", "### Sondages de 0 h UTC", ""] + point_du_jour(D, J, 0) + ["",
+         "Le vent à 300 hPa n'est suivi que sur les côtes ouest. Les sondages français arrivent le jour même (Météo-France), les autres avec un à deux jours de retard (NOAA).", ""]
     if recents:
         T += ["## Records et presque records des derniers jours", "", "![Records et presque records des derniers jours](images/carte_records_recents.png)", ""]
     T += ["## Records des 30 derniers jours", ""]
@@ -451,15 +483,7 @@ def readme(C, J, k, N, retards, recents):
     T += ["", "## Cartes du jour", "", "### Isotherme 0 °C", "", "| 0 h UTC | 12 h UTC |", "|---|---|",
           "| ![Isotherme 0 °C à 0 h](images/carte_isotherme_00h.png) | ![Isotherme 0 °C à 12 h](images/carte_isotherme_12h.png) |", "",
           "### Température à 850 hPa", "", "| 0 h UTC | 12 h UTC |", "|---|---|",
-          "| ![850 hPa à 0 h](images/carte_850_00h.png) | ![850 hPa à 12 h](images/carte_850_12h.png) |", "",
-          "## Dernières mesures", "", "Entre parenthèses, l'écart à la normale 1991-2020 pour la période de l'année.", "",
-          "| Station | Isotherme 0 °C | 850 hPa | 500 hPa | Géopotentiel 500 | Épaisseur | Eau précipitable | Inversion basse |", "|---|---|---|---|---|---|---|---|"]
-    for s in STATIONS:
-        m = D[s].get(k)
-        if m:
-            cases = ["gel au sol" if c == "iso" and gel_au_sol(m) else nb(m[c], c) + (f" ({nb(m[c] - N[s, c], c, True, False)})" if N.get((s, c)) is not None and m[c] is not None else "") for c in list(MESURES)[:6]]
-            inv = f"+{m['inv']:.1f} °C".replace(".", ",") if (m["inv"] or 0) >= 1 else "–"
-            T.append(f"| {s} | " + " | ".join(cases) + f" | {inv} |")
+          "| ![850 hPa à 0 h](images/carte_850_00h.png) | ![850 hPa à 12 h](images/carte_850_12h.png) |"]
     T += ["", "## Records absolus", "", "![Records absolus](images/records_absolus.png)", "", f"## Records de {MOIS[j.month - 1]}", "",
           f"![Records du mois](images/records_mois.png)", "", "## Évolution des étés", "", "![Évolution des étés](images/evolution_ete.png)", ""]
     if retards:
